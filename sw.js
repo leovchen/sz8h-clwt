@@ -4,9 +4,10 @@ const BUILD = 'm20261208c';
 const CORE = [
   "./","index.html","app.js","hb.js",
   "data/mmeta.js","data/mlesson.js","data/magg.js",
-  "data/mindex.js"
+  "data/mindex.js",
+  "images/pep_cover_8a.webp"
 ];
-/* hb.js（手册正文 16KB）属"内容型"脚本：命中缓存直接用，不再每次回源。 */
+/* hb.js 为手册正文兜底副本（正文已静态内嵌，仅在异常时回退加载）。 */
 const CONTENT_SCRIPTS = ["hb.js"];
 self.addEventListener('install', e=>{
   e.waitUntil(caches.open(BUILD)
