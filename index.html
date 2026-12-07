@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e8">
+<title>深圳八上历史 · 材料问答题库</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%232f5a44'/%3E%3Cpath d='M32 15v34M17 21c5-2 10-2 15 0v27c-5-2-10-2-15 0V21zM47 21c-5-2-10-2-15 0v27c5-2 10-2 15 0V21z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f4f1e8;--card:#fffdf6;--card2:#f8f5eb;--ink:#1f1d19;--ink2:#595247;--ink3:#776d5c;
+--line:#e5dcc7;--line2:#d2c8ae;--green:#2f5a44;--green2:#224532;--green-soft:#e7efe8;
+--red:#a63a26;--red-soft:#f9e8e2;--gold:#87671f;--gold-soft:#f8f0d9;--blue:#3a6288;--blue-soft:#e9eef5;
+--shadow:0 1px 2px rgba(60,50,35,.05),0 18px 40px -22px rgba(60,50,35,.3);--r:15px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:50;background:rgba(244,241,232,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1120px;margin:auto;padding:10px 24px;display:flex;align-items:center;gap:11px}
+.logo{width:33px;height:33px;border-radius:10px;background:linear-gradient(145deg,#3d7054,#244934);display:grid;place-items:center;flex:0 0 33px;box-shadow:0 2px 5px rgba(30,60,40,.3)}
+.logo svg{width:19px;height:19px}
+.brand b{font-size:14px;display:block;line-height:1.25}
+.brand small{font-size:11.5px;color:var(--ink3);display:block;line-height:1.3}
+.nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav button{padding:7px 12px;border-radius:9px;font-size:13px;color:var(--ink2)}
+.nav button:hover{background:#e9e2d2}
+.nav button.on{background:var(--green);color:#fff}
+.wrap{max-width:1120px;margin:auto;padding:0 24px 90px}
+.hero{display:grid;grid-template-columns:1fr 250px;gap:40px;align-items:center;padding:44px 0 26px}
+.hero h1{font:700 43px/1.32 "Source Han Serif SC","Songti SC","STSong","SimSun",serif;margin:0 0 14px;letter-spacing:-.01em}
+.hero h1 em{color:var(--red);font-style:normal}
+.hero p{color:var(--ink2);font-size:14px;max-width:600px;margin:0 0 20px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:11.5px;padding:4px 11px;border-radius:99px;font-weight:600}
+.tag.r{background:var(--red);color:#fff}.tag.o{border:1px solid var(--line2);color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.btn.p{background:var(--green);color:#fff}.btn.p:hover{background:var(--green2)}
+.btn.g{background:var(--card);border-color:var(--line2);color:var(--ink2)}.btn.g:hover{border-color:var(--ink3)}
+.btn.s{padding:7px 12px;font-size:12px}
+.cover{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:22px 18px;box-shadow:var(--shadow);text-align:center}
+.cover .num{font:700 46px/1 "Source Han Serif SC","Songti SC",serif;color:var(--green)}
+.cover .num span{font-size:17px;color:var(--ink3);margin-left:3px}
+.cover .lbl{font-size:12.5px;color:var(--ink2);margin-top:7px}
+.cover hr{border:0;border-top:1px dashed var(--line2);margin:16px 0}
+.cover .mini{display:grid;grid-template-columns:1fr 1fr;gap:7px 4px;font-size:11.5px;color:var(--ink3)}
+.cover .mini b{color:var(--ink);font-size:15px;display:block;font-variant-numeric:tabular-nums}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:18px}
+.ptitle{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.ptitle:before{content:"";width:3px;height:14px;background:var(--red);border-radius:2px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px}
+.filters label{font-size:11px;color:var(--ink3);display:block;margin-bottom:3px}
+select,input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:#fffdf7;font-size:12.5px;outline:none}
+select:focus,input:focus{border-color:var(--green)}
+.searchrow{display:flex;gap:8px;margin-top:10px;align-items:center}
+.searchrow input{flex:1}
+.stats{font-size:11.5px;color:var(--ink3);margin-left:auto;white-space:nowrap}
+.stats b{color:var(--green);font-weight:700}
+.qbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.qbar .pos{font-size:12.5px;color:var(--ink3)}
+.qbar .pos b{color:var(--red);font-size:18px;font-variant-numeric:tabular-nums}
+.progress{height:5px;background:#e8e1d0;border-radius:9px;overflow:hidden;flex:1;min-width:120px}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 30px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--ink3);margin-bottom:16px}
+.chip{padding:2px 9px;border-radius:5px;background:var(--card2);border:1px solid var(--line)}
+.chip.g{background:var(--green-soft);border-color:#c6d8c8;color:var(--green)}
+.chip.b{background:var(--blue-soft);border-color:#ccd8e6;color:var(--blue)}
+.chip.y{background:var(--gold-soft);border-color:#e5d9b3;color:var(--gold)}
+.stem{font-size:17px;line-height:1.85;font-weight:600;margin-bottom:16px;white-space:pre-wrap;word-break:break-word}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:12px 15px;border:1px solid var(--line2);border-radius:10px;background:#fffdf8;text-align:left;font-size:14.5px;line-height:1.65;transition:.14s}
+.opt:hover{border-color:var(--green);background:#fbfcf7}
+.opt .k{width:25px;height:25px;flex:0 0 25px;border-radius:7px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font-weight:700;font-size:12.5px}
+.opt.sel{border-color:var(--green);background:var(--green-soft)}
+.opt.sel .k{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.right{border-color:#79a784;background:#eef6ee}.opt.right .k{background:#3c8053;color:#fff;border-color:#3c8053}
+.opt.wrong{border-color:#d0927f;background:var(--red-soft)}.opt.wrong .k{background:var(--red);color:#fff;border-color:var(--red)}
+.fb{margin-top:18px;border-top:1px dashed var(--line2);padding-top:16px}
+.fb[hidden]{display:none}
+.fb .ansline{font-size:14px;margin-bottom:10px}
+.fb .ansline b{color:var(--green);font-size:17px}
+.fb .ttl{font-size:12px;font-weight:700;color:var(--ink3);margin:12px 0 4px}
+.fb .exp{font-size:13.5px;color:var(--ink2);line-height:1.85;white-space:pre-wrap;background:var(--card2);border-radius:9px;padding:12px 15px}
+.asset{margin:12px 0}
+.asset img{max-width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.asset table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}
+.asset td,.asset th{border:1px solid var(--line2);padding:6px 9px;vertical-align:top;line-height:1.6}
+.acts{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;align-items:center}
+.acts .right{margin-left:auto;display:flex;gap:8px}
+.iconbtn{padding:7px 12px;border:1px solid var(--line2);border-radius:8px;background:#fffdf8;font-size:12px;color:var(--ink2)}
+.iconbtn:hover{border-color:var(--ink3)}
+.iconbtn.on{background:var(--gold-soft);border-color:#ded0a3;color:var(--gold)}
+.iconbtn.bad.on{background:var(--red-soft);border-color:#e2b8aa;color:var(--red)}
+.empty{text-align:center;padding:50px 20px;color:var(--ink3);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:13px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);cursor:pointer;transition:.14s}
+.mcard:hover{border-color:var(--green);transform:translateY(-1px)}
+.mcard h3{font-size:14.5px;line-height:1.6;margin:0 0 9px;font-weight:700}
+.mcard .mstrip{font-size:12px;color:var(--ink3);line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.mcard .foot{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.score{font-size:26px;font-weight:700;color:var(--green)}
+.footer{text-align:center;color:var(--ink3);font-size:11.5px;padding:30px 0 10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#25221c;color:#fff;padding:9px 18px;border-radius:9px;font-size:12.5px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:18px;padding-top:28px}.hero h1{font-size:32px}.cover{max-width:360px}.topin{padding:9px 14px}.nav button{padding:6px 8px;font-size:12px}.wrap{padding:0 14px 70px}.qcard{padding:18px}.stem{font-size:16px}.filters{grid-template-columns:1fr 1fr}.stats{width:100%;margin:6px 0 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4v16M5 7c3-1 5-1 7 0v13c-2-1-4-1-7 0V7zM19 7c-3-1-5-1-7 0v13c2-1 4-1 7 0V7z"/></svg></div>
+  <div class="brand"><b>深圳八上历史 · 材料问答题库</b><small>基于 2022—2027 深圳各区真题整理</small></div>
+  <nav class="nav" id="nav"></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="tags"><span class="tag r">深圳专用</span><span class="tag o">统编版 2024</span><span class="tag o">八年级上册</span></div>
+      <h1>深圳八上历史 · <em>材料问答题库</em></h1>
+      <p>精选深圳真题中的材料解析与问答题，保留原始材料、图表与完整参考答案。支持背诵练习、逐问对照解析、错题与收藏。</p>
+      <div class="cta" id="cta"></div>
+    </div>
+    <aside class="cover">
+      <div class="num" id="coverNum">0<span>道</span></div>
+      <div class="lbl">道材料题</div>
+      <hr>
+      <div class="mini" id="coverMini"></div>
+    </aside>
+  </section>
+  <section class="panel" id="filterPanel">
+    <div class="ptitle">筛选范围</div>
+    <div class="filters" id="filters"></div>
+    <div class="searchrow"><input type="search" id="search" placeholder="搜索题干 / 来源 / 知识点…"><span class="stats" id="stat"></span></div>
+  </section>
+  <section id="main"></section>
+  <div class="footer">资料来源于深圳市各区统测与校级真题 · 仅供学习使用<br>本地自动记录错题与收藏（保存在当前浏览器）</div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
