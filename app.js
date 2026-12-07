@@ -43,7 +43,7 @@ function apply(){
     if(f('scope')==='fav'&&!store.fav.has(q.id))return false;
     if(S.view==='wrong'&&!store.wrong.has(q.id))return false;
     if(S.view==='fav'&&!store.fav.has(q.id))return false;
-    if(kw&&!(q.stem+' '+q.body+' '+q.paper+' '+q.point).toLowerCase().includes(kw.toLowerCase()))return false;
+    if(kw&&!(q.stem+' '+q.body+' '+q.paper+' '+q.point+' '+(q.ocr||'')).toLowerCase().includes(kw.toLowerCase()))return false;
     return true;
   });
   if(f('sort')==='rand')list=[...list].sort(()=>Math.random()-.5);
@@ -51,7 +51,7 @@ function apply(){
   $('#stat').innerHTML='当前 <b>'+list.length+'</b> 道';
   render();
 }
-function assets(q){return (q.assets||[]).map(a=>typeof a==='string'&&a.startsWith('images/')?'<div class="asset"><img loading="lazy" src="'+a+'" alt="材料图片"></div>':(typeof a==='string'&&a.startsWith('<table')?'<div class="asset">'+a+'</div>':'')).join('');}
+function assets(q){let h=(q.assets||[]).map(a=>typeof a==='string'&&a.startsWith('images/')?'<div class="asset"><img loading="lazy" src="'+a+'" alt="材料图片"></div>':(typeof a==='string'&&a.startsWith('<table')?'<div class="asset">'+a+'</div>':'')).join('');if(q.ocr)h+='<details class="ocrbox"><summary>图片文字（自动识别，可对照原图）</summary><div class="exp">'+esc(q.ocr)+'</div></details>';return h;}
 function bodyHTML(q){return esc(q.body).replace(/\n/g,'<br>');}
 function renderList(){
   const list=S.list;
