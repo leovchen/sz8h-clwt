@@ -108,6 +108,7 @@ function enrichIndex(){
     return r;
   }
   (INDEX||[]).forEach(fill);
+  if(typeof fixAgg==='function') fixAgg();
   return INDEX;
 }
 
@@ -327,6 +328,7 @@ function openSearch(){ go('search'); }
 
 /* ===================== 4 首页 ===================== */
 function renderHome(){
+  fixAgg();
   var g=MG;
   var yrs=(META.years||[]).filter(Boolean);
 
@@ -340,12 +342,12 @@ function renderHome(){
     '<div class="st"><div class="n">'+g.groups+'<small>组</small></div><div class="l">材料题</div></div>'+
     '<div class="st"><div class="n">'+g.subs+'<small>问</small></div><div class="l">非选择题设问</div></div>'+
     '<div class="st"><div class="n">'+g.papers+'<small>套</small></div><div class="l">独立试卷</div></div>'+
-    '<div class="st"><div class="n">20<small>课</small></div><div class="l">全册覆盖</div></div>';
+    '<div class="st"><div class="n">22<small>课</small></div><div class="l">全册覆盖</div></div>';
 
   var mark=loadStore().marks||{};
   function set(id,v){ var e=$(id); if(e) e.textContent=v; }
   set('m1l', g.lessons+' 课');
-  set('m1p', g.points+' 考点');
+  set('m1p', (g.points||META.points||0)+' 考点');
   set('m2n', g.groups+' 组');
   set('m3q', g.hotGroups+' 组');
   set('m4n', ((g.stage&&g.stage['期末'])||0)+' 组');
@@ -361,7 +363,48 @@ function renderHome(){
   renderHbPreview();
 }
 
+/* 用 MINDEX 校正 MAGG 缺失字段（技能脚本只给 groups/subs/papers/lessons/ranks15） */
+function fixAgg(){
+  var g=window.MAGG||(window.MAGG={});
+  var idx=(window.MINDEX||[]);
+  if(!idx.length) return g;
+  var stageMap={}, schoolMap={}, cityMap={}, local=0;
+  idx.forEach(function(r){
+    if(r.isLocal) local++;
+    if(r.stage) stageMap[r.stage]=(stageMap[r.stage]||0)+1;
+    if(r.school) schoolMap[r.school]=(schoolMap[r.school]||0)+1;
+    if(r.city) cityMap[r.city]=(cityMap[r.city]||0)+1;
+  });
+  g.groups=idx.length;
+  g.local=local;
+  g.extGroups=idx.length-local;
+  g.stage=stageMap;
+  g.schoolAll=Object.keys(schoolMap).map(function(k){return {name:k,count:schoolMap[k]};})
+    .sort(function(a,b){return b.count-a.count;});
+  g.cities=Object.keys(cityMap).map(function(k){return {name:k,count:cityMap[k]};})
+    .sort(function(a,b){return b.count-a.count;});
+  g.hotGroups=(g.ranks15||[]).reduce(function(t,x){return t+(x.count||0);},0);
+  /* 单元结构：技能脚本不生成 units，从索引按 unit 归并 */
+  var uMap={};
+  idx.forEach(function(r){
+    var U=(r.units&&r.units[0])!=null?r.units[0]:r.unit;
+    var L=r.lesson||0;
+    if(U==null||!L) return;
+    if(!uMap[U]) uMap[U]={u:U,name:r.unitName||('第'+U+'单元'),n:0,lessons:{}};
+    uMap[U].n++;
+    if(!uMap[U].lessons[L]) uMap[U].lessons[L]={l:L,name:r.lessonName||('第'+L+'课'),c:0};
+    uMap[U].lessons[L].c++;
+  });
+  g.units=Object.keys(uMap).map(function(k){
+    var u=uMap[k];
+    u.lessons=Object.keys(u.lessons).map(function(x){return u.lessons[x];})
+      .sort(function(a,b){return a.l-b.l;});
+    return u;
+  }).sort(function(a,b){return a.u-b.u;});
+  return g;
+}
 function renderSchoolGrid(){
+  fixAgg();
   var box=$('schoolGrid'); if(!box) return;
   var arr=(MG.schools||[]);
   if(!arr.length){ box.innerHTML='<div class="noimg">暂无学校信息。</div>'; return; }
@@ -391,8 +434,9 @@ function renderUnitList(){
 }
 
 function renderRanks(){
+  fixAgg();
   var box=$('rankList'); if(!box) return;
-  var arr=MG.ranks||[];
+  var arr=MG.ranks||MG.ranks15||[];
   if(!arr.length){ box.innerHTML='<div class="noimg">暂无数据。</div>'; return; }
   var mx=arr[0].count||1;
   box.innerHTML=arr.map(function(x,i){
@@ -1375,8 +1419,9 @@ function hudUpdate(){
 
 /* ===================== 按课时 ===================== */
 function renderPoints(){
+  fixAgg();
   var units=MG.units||[];
-  if($('ptTotal')) $('ptTotal').textContent=MG.groups+' 组 · '+MG.points+' 考点';
+  if($('ptTotal')) $('ptTotal').textContent=MG.groups+' 组 · '+(MG.points||META.points||0)+' 考点';
   if($('unitFilter')) $('unitFilter').innerHTML=units.map(function(u,k){
     return '<button class="fb'+(k===0?' on':'')+'" onclick="showUnit('+u.u+',this)">第'+u.u+'单元<em>'+u.n+'</em></button>';
   }).join('');
@@ -1439,6 +1484,7 @@ function renderSchools(){
 
 function openCityList(){ go('cities'); }
 function renderCities(){
+  fixAgg();
   var box=$('cityAll'); if(!box) return;
   var arr=MG.cities||[];
   if($('cityTotal')) $('cityTotal').textContent=arr.length+' 市 · '+MG.extGroups+' 组';
