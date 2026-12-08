@@ -406,7 +406,7 @@ function fixAgg(){
 function renderSchoolGrid(){
   fixAgg();
   var box=$('schoolGrid'); if(!box) return;
-  var arr=(MG.schools||[]);
+  var arr=(MG.schools||[]).length?(MG.schools):((MG.schoolAll||[]).map(function(x){return {n:x.name,c:x.count};}));
   if(!arr.length){ box.innerHTML='<div class="noimg">暂无学校信息。</div>'; return; }
   box.innerHTML=arr.map(function(x){
     return '<button class="tile" onclick="startSchool(\''+esc(x.n).replace(/'/g,"\\'")+'\')">'+
