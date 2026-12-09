@@ -392,6 +392,7 @@ function fixAgg(){
     if(U==null||!L) return;
     if(!uMap[U]) uMap[U]={u:U,name:r.unitName||('第'+U+'单元'),n:0,lessons:{}};
     uMap[U].n++;
+    uMap[U].sub=(uMap[U].sub||0)+(r.subCount||0);
     if(!uMap[U].lessons[L]) uMap[U].lessons[L]={l:L,name:r.lessonName||('第'+L+'课'),c:0};
     uMap[U].lessons[L].c++;
   });
@@ -421,7 +422,7 @@ function renderUnitList(){
   box.innerHTML=units.map(function(u,idx){
     var h='<div class="ub'+(idx===0?' open':'')+'"><button class="uh" onclick="this.parentElement.classList.toggle(\'open\')">'+
       '<span class="ui"><b>第'+u.u+'单元</b><span>'+esc(u.name)+'</span></span>'+
-      '<span class="uc"><b>'+u.n+'</b>次</span>'+
+      '<span class="uc"><b>'+u.n+'</b>组'+(u.sub?' · '+u.sub+'问':'')+'</span>'+
       '<span class="expbtn"><span class="etxt">展开课时</span><span class="car">▾</span></span></button><div class="ls">';
     (u.lessons||[]).forEach(function(x){
       h+='<button class="lr" onclick="startLesson('+x.l+')"><span class="ln">第 '+x.l+' 课</span>'+
