@@ -6,7 +6,7 @@
 /*__CDN_BOOT__*/
 window.__CDN_BASE='https://fastly.jsdelivr.net/gh/leovchen/sz8h-clwt@main/';
 window.__IMG_BASE='https://gcore.jsdelivr.net/gh/leovchen/sz8h-clwt@main/';
-window.__VDATA='20261214cdn1';
+window.__VDATA='20261215cdn2';
 window.cdnUrl=function(rel){
   if(location.protocol==="https:" && window.__CDN_BASE && /^(data\/|hb\.js)/.test(rel))
     return window.__CDN_BASE+rel;
@@ -17,6 +17,19 @@ window.imgUrl=function(u){
     return window.__IMG_BASE+u;
   return u;
 };
+/* 封面：https 下走 gcore（带同源兜底），http 本地调试保持同源 */
+(function(){
+  try{
+    if(location.protocol!=='https:'||!window.__IMG_BASE) return;
+    var im=document.getElementById('coverImg'); if(!im) return;
+    var b=window.__IMG_BASE+'images/';
+    im.onerror=function(){ this.onerror=null; this.removeAttribute('srcset');
+                           this.src='images/pep_cover_8a.webp'; };
+    im.src=b+'pep_cover_8a.webp';
+    im.setAttribute('srcset', b+'pep_cover_8a.webp 248w, '+b+'pep_cover_8a_2x.webp 496w');
+  }catch(e){}
+})();
+
 /* 图片 CDN 失败回退同源（捕获阶段，覆盖动态插入的 img） */
 document.addEventListener("error",function(e){
   var t=e.target;
@@ -29,7 +42,7 @@ document.addEventListener("error",function(e){
 <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
 
-<meta name="build" content="m20261214cdn1">
+<meta name="build" content="m20261215cdn2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
@@ -1559,7 +1572,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
       <div class="stats" id="heroStats"></div>
     </div>
     <div class="cw">
-      <img id="coverImg" src="https://gcore.jsdelivr.net/gh/leovchen/sz8h-clwt@main/images/pep_cover_8a.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='images/pep_cover_8a.webp'" srcset="https://gcore.jsdelivr.net/gh/leovchen/sz8h-clwt@main/images/pep_cover_8a.webp 248w, https://gcore.jsdelivr.net/gh/leovchen/sz8h-clwt@main/images/pep_cover_8a_2x.webp 496w" sizes="(max-width:620px) 42px, 240px" width="248" height="350" alt="统编版《中国历史》八年级上册封面" style="width:100%;height:auto;aspect-ratio:248/350;object-fit:cover;border-radius:8px;display:block;box-shadow:0 6px 18px -8px rgba(60,50,35,.45)">
+      <img id="coverImg" src="images/pep_cover_8a.webp" srcset="images/pep_cover_8a.webp 248w, images/pep_cover_8a_2x.webp 496w" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='images/pep_cover_8a.webp'" sizes="(max-width:620px) 42px, 240px" width="248" height="350" alt="统编版《中国历史》八年级上册封面" style="width:100%;height:auto;aspect-ratio:248/350;object-fit:cover;border-radius:8px;display:block;box-shadow:0 6px 18px -8px rgba(60,50,35,.45)">
       <div class="cap"><b>统编版《中国历史》八年级上册</b><span>2024 年秋新教材 · 107 组材料题</span></div>
     </div>
   </div>
@@ -2064,10 +2077,20 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 <!-- 首屏只加载 11KB 聚合数据；题库分片与手册正文按需拉取 -->
 <script>window.MMETA={"total":102,"subs":351,"papers":50,"points":32,"chunks":9,"chunkSize":12,"years":["2022-2023","2023-2024","2024-2025","2025-2026","2026-2027"],"stages":["其他","开学考","月考","期中","期末","诊断"],"withImg":41,"withTable":61,"local":94,"extGroups":8,"extCities":1,"schoolCount":{"福田区耀华实验":3,"龙岗区":14,"南山区":3,"宝安区宝安中学":4,"高级中学":13,"福田外国语":2,"福田区":8,"龙岗区宏扬学校":2,"龙华区":4,"宝安区":6,"光明区":3,"宝安区海湾中学":2,"福田区莲花中学":2,"罗湖外语学校":2,"南山区外国语":2,"罗湖区":10,"深圳中学":2,"实验学校":2,"龙华区第二实验":6,"深圳市":4,"南山区北京师范大学南山附属学校":2,"罗湖区深圳中学":2,"部分学校":2},"pointCount":{"综合":33,"火烧圆明园":1,"太平天国运动":2,"洋务运动":9,"鸦片战争":6,"近代教育与文化事业":5,"新文化运动":5,"武昌起义":1,"瓜分中国狂潮":1,"林则徐虎门销烟":2,"列强侵略与中国社会性质变化":3,"革命志士与兴中会":2,"探寻红色文化的历史基因":2,"遵义会议":1,"中共二大与民主革命纲领":2,"四一二政变与国民革命失败":1,"戊戌变法":6,"南昌起义":1,"八国联军侵华与辛丑条约":2,"中华民国成立与临时约法":2,"黄花岗起义":2,"甲午中日战争":1,"五四运动":1,"井冈山道路":2,"天朝田亩制度与资政新篇":1,"第二次鸦片战争":1,"义和团运动":1,"南京条约与战后变化":1,"辛亥革命的历史意义":1,"近代社会生活变化":2,"收复新疆与边疆危机":1,"近代中国向西方学习的历程":1},"cityCount":{"深圳市":29,"福田区":13,"龙岗区":16,"南山区":7,"宝安区":12,"龙华区":10,"光明区":3,"罗湖区":12},"schools":23};</script>
 <script>window.MLESSON={"0":"综合","2":"火烧圆明园","3":"太平天国运动","4":"洋务运动","1":"鸦片战争","22":"近代教育与文化事业","10":"新文化运动","9":"武昌起义","5":"瓜分中国狂潮","8":"革命志士与兴中会","15":"遵义会议","12":"中共二大与民主革命纲领","13":"四一二政变与国民革命失败","6":"戊戌变法","14":"南昌起义","7":"八国联军侵华与辛丑条约","11":"五四运动"};</script>
-<script>window.MAGG={"groups":102,"subs":351,"papers":50,"lessons":17,"local":94,"extGroups":8,"extCities":1,"withImg":41,"withTable":61,"ranks15":[{"name":"综合","count":33},{"name":"洋务运动","count":9},{"name":"鸦片战争","count":6},{"name":"戊戌变法","count":6},{"name":"近代教育与文化事业","count":5},{"name":"新文化运动","count":5},{"name":"列强侵略与中国社会性质变化","count":3},{"name":"太平天国运动","count":2},{"name":"林则徐虎门销烟","count":2},{"name":"革命志士与兴中会","count":2},{"name":"探寻红色文化的历史基因","count":2},{"name":"中共二大与民主革命纲领","count":2},{"name":"八国联军侵华与辛丑条约","count":2},{"name":"中华民国成立与临时约法","count":2},{"name":"黄花岗起义","count":2}]};</script>
+<script>window.MAGG={"groups": 102, "subs": 351, "papers": 50, "lessons": 17, "local": 94, "extGroups": 8, "extCities": 1, "withImg": 38, "withTable": 60, "ranks15": [{"name": "综合", "count": 33}, {"name": "洋务运动", "count": 9}, {"name": "鸦片战争", "count": 6}, {"name": "戊戌变法", "count": 6}, {"name": "近代教育与文化事业", "count": 5}, {"name": "新文化运动", "count": 5}, {"name": "列强侵略与中国社会性质变化", "count": 3}, {"name": "太平天国运动", "count": 2}, {"name": "林则徐虎门销烟", "count": 2}, {"name": "革命志士与兴中会", "count": 2}, {"name": "探寻红色文化的历史基因", "count": 2}, {"name": "中共二大与民主革命纲领", "count": 2}, {"name": "八国联军侵华与辛丑条约", "count": 2}, {"name": "中华民国成立与临时约法", "count": 2}, {"name": "黄花岗起义", "count": 2}], "stage": {"开学考": 2, "月考": 5, "诊断": 2, "期中": 61, "期末": 28, "其他": 4}, "schoolAll": [{"name": "龙岗区", "count": 14}, {"name": "高级中学", "count": 13}, {"name": "罗湖区", "count": 10}, {"name": "福田区", "count": 8}, {"name": "宝安区", "count": 6}, {"name": "龙华区第二实验", "count": 6}, {"name": "宝安区宝安中学", "count": 4}, {"name": "龙华区", "count": 4}, {"name": "深圳市", "count": 4}, {"name": "福田区耀华实验", "count": 3}, {"name": "南山区", "count": 3}, {"name": "光明区", "count": 3}, {"name": "福田外国语", "count": 2}, {"name": "龙岗区宏扬学校", "count": 2}, {"name": "宝安区海湾中学", "count": 2}, {"name": "福田区莲花中学", "count": 2}, {"name": "罗湖外语学校", "count": 2}, {"name": "南山区外国语", "count": 2}, {"name": "深圳中学", "count": 2}, {"name": "实验学校", "count": 2}, {"name": "南山区北京师范大学南山附属学校", "count": 2}, {"name": "罗湖区深圳中学", "count": 2}, {"name": "部分学校", "count": 2}], "cities": [{"name": "深圳市", "count": 29}, {"name": "龙岗区", "count": 16}, {"name": "福田区", "count": 13}, {"name": "宝安区", "count": 12}, {"name": "罗湖区", "count": 12}, {"name": "龙华区", "count": 10}, {"name": "南山区", "count": 7}, {"name": "光明区", "count": 3}], "hotGroups": 83};</script>
 <!-- 索引 22KB gz：与 app.js 并行下载，首页渲染不依赖它，
      但用户点列表/练习时通常已就绪，省掉一次往返 -->
-<script defer src="https://fastly.jsdelivr.net/gh/leovchen/sz8h-clwt@main/data/mindex.js?v=20261214cdn1" onerror="this.onerror=null;this.src='data/mindex.js'"></script>
+<script>
+/* mindex 索引：https 下走 CDN 预取，http 本地调试走同源。
+   失败由 app.js ensureIndex() 自动回退同源再拉一次。 */
+(function(){
+  var s=document.createElement("script");
+  s.defer=true;
+  s.src=(location.protocol==="https:"&&window.cdnUrl)?cdnUrl("data/mindex.js"):"data/mindex.js";
+  s.onerror=function(){ if(this.src.indexOf("jsdelivr")>=0){ this.onerror=null; this.src="data/mindex.js"; } };
+  document.head.appendChild(s);
+})();
+</script>
 <script src="app.js"></script>
 
 <!-- 题库载入遮罩 -->
