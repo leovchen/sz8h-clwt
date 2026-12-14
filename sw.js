@@ -1,4 +1,4 @@
-const BUILD = 'm20261214cdn1';
+const BUILD = 'm20261214adclean1';
 const CACHE = 'sz8hclwt-'+BUILD;
 /* install 绝不预缓存网络资源：只建缓存 + 秒激活。
    旧版在 install 里 c.add('./')，会把慢源站的 index.html 拉完才激活，
