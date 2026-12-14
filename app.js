@@ -1782,7 +1782,7 @@ window.addEventListener('DOMContentLoaded',function(){
     setTimeout(function(){
       ensureIndex().then(function(){
         /* 用户已打开列表页却没数据时，补一次渲染 */
-        if(['points','lessons','schools','cities','marks','search'].indexOf(CUR)>=0) enter(CUR);
+        if(['home','points','lessons','schools','cities','marks','search'].indexOf(CUR)>=0) enter(CUR);
         /* 索引到位后再预热手册：此时首屏早已画完，16KB 不抢带宽 */
         warmHandbook();
       }).catch(function(){});
