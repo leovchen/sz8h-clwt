@@ -1759,9 +1759,9 @@ function closeLightbox(){
 function initSW(){
   if(!('serviceWorker' in navigator)) return;
   if(location.protocol!=='https:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
-  window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){ /* 失败静默，不影响使用 */ });
-  });
+  /* 立即注册，不等 window.load——load 要等封面图从 CDN 加载完，
+     限速下会拖慢 SW 接管，导致二次访问缓存迟迟不生效。 */
+  navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){ /* 失败静默，不影响使用 */ });
 }
 
 window.addEventListener('DOMContentLoaded',function(){
