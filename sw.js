@@ -1,53 +1,35 @@
-const BUILD = 'm20261210D';
-/* 只预缓存"应用外壳"+ 21KB 索引。详情分片按需加载后再缓存，
-   首屏不抢带宽，进练习也只等当前题所在片 */
-const CORE = [
-  "./","index.html","app.js","hb.js",
-  "data/mmeta.js","data/mlesson.js","data/magg.js",
-  "data/mindex.js",
-  "images/pep_cover_8a.webp"
-];
-/* hb.js 为手册正文兜底副本（正文已静态内嵌，仅在异常时回退加载）。 */
-const CONTENT_SCRIPTS = ["hb.js"];
+const BUILD = 'm20261214cdn1';
+const CACHE = 'sz8hclwt-'+BUILD;
+/* install 绝不预缓存网络资源：只建缓存 + 秒激活。
+   旧版在 install 里 c.add('./')，会把慢源站的 index.html 拉完才激活，
+   导致二次访问缓存长期不生效。导航壳改由 fetch 拦截时后台回填。 */
 self.addEventListener('install', e=>{
-  e.waitUntil(caches.open(BUILD)
-    .then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>0))))
-    .then(()=>self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate', e=>{
   e.waitUntil(caches.keys()
-    .then(ks=>Promise.all(ks.filter(k=>k!==BUILD).map(k=>caches.delete(k))))
+    .then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
     .then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch', e=>{
   const req=e.request;
   if(req.method!=='GET') return;
   const u=new URL(req.url);
-  if(u.origin!==location.origin) return;
-  /* 导航请求：网络优先，离线回退缓存首页 */
+  if(u.origin!==location.origin) return;  /* 跨域 CDN 交给浏览器 HTTP 缓存 */
   if(req.mode==='navigate'){
-    e.respondWith(fetch(req).catch(()=>caches.match('index.html')));
+    e.respondWith(fetch(req).then(function(r){
+      if(r && r.ok){ var cp=r.clone(); caches.open(CACHE).then(function(c){
+        c.put('./',cp); c.put('index.html',cp.clone());
+      }); }
+      return r;
+    }).catch(function(){ return caches.match('index.html')||caches.match('./'); }));
     return;
   }
-  /* 脚本/页面：网络优先，后台回填缓存。避免旧 app.js 被缓存后永不更新，
-     导致「点相似题跳转报没找到」这类新旧版本不一致的问题。
-     图片等静态资源仍走缓存优先，节省带宽。 */
-  /* 内容型脚本（手册正文）：缓存优先，回源后回填 */
-  const isContent = CONTENT_SCRIPTS.indexOf(u.pathname.split('/').pop()) >= 0;
-  if(isContent){
-    e.respondWith(caches.match(req).then(function(hit){
-      if(hit) return hit;
-      return fetch(req).then(function(r){
-        if(r && r.ok){ var cp=r.clone(); caches.open(BUILD).then(function(c){ c.put(req,cp); }); }
-        return r;
-      });
-    }).catch(function(){ return fetch(req); }));
-    return;
-  }
+  /* 代码文件网络优先 + 后台回填，避免旧 app.js 被缓存后永不更新 */
   const isCode = u.pathname.endsWith('.js') || u.pathname.endsWith('.html');
   if(isCode){
     e.respondWith(fetch(req).then(r=>{
-      if(r.ok){ const cp=r.clone(); caches.open(BUILD).then(c=>c.put(req,cp)); }
+      if(r.ok){ const cp=r.clone(); caches.open(CACHE).then(c=>c.put(req,cp)); }
       return r;
     }).catch(()=>caches.match(req).then(hit=>hit||caches.match('index.html'))));
     return;
@@ -55,9 +37,8 @@ self.addEventListener('fetch', e=>{
   e.respondWith(caches.match(req).then(hit=>{
     if(hit) return hit;
     return fetch(req).then(r=>{
-      if(r.ok && (u.pathname.endsWith('.webp')
-        ||u.pathname.endsWith('.jpg')||u.pathname.endsWith('.png'))){
-        const cp=r.clone(); caches.open(BUILD).then(c=>c.put(req,cp));
+      if(r.ok && /\.(webp|jpg|png)$/.test(u.pathname)){
+        const cp=r.clone(); caches.open(CACHE).then(c=>c.put(req,cp));
       }
       return r;
     }).catch(()=>caches.match('index.html'));
