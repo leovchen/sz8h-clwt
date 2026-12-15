@@ -1040,7 +1040,63 @@ function renderQ(){
     if(im.complete&&im.naturalWidth) fit(); else im.addEventListener('load',fit,{once:true});
   });
   window.scrollTo(0,0);
+  preheatNext();
   persistSess();
+}
+
+
+/* ===== 下一题图片预热（技能第 5 条） =====
+   练习一次只渲染一题；渲染完当前题后，把下一题会用到的图提前拉进缓存，
+   点「下一题」时直接命中（含 SW 的 gcore 缓存），不用等网络往返。
+   去重、最多 8 张；下一题详情分片还没到就先拉分片，不阻塞当前渲染。 */
+var _preheated={};
+function preheatImgsFor(q){
+  if(!q) return;
+  var urls=[];
+  function add(u){
+    if(!u) return;
+    var full=imgUrl(u);
+    if(urls.indexOf(full)<0) urls.push(full);
+  }
+  (q.mats||[]).forEach(function(m){
+    (m.imgs||[]).forEach(add);
+    (m.tables||[]).forEach(function(ti){
+      var t=(q.tables||[])[ti];
+      if(!t) return;
+      var re=/<img[^>]*src="([^"]+)"/g, mm;
+      while((mm=re.exec(String(t)))) add(mm[1]);
+    });
+  });
+  (q.imgs||[]).forEach(add);
+  /* 表格可能不在 mats 里引用，兜底扫全部表格 */
+  (q.tables||[]).forEach(function(t){
+    var re=/<img[^>]*src="([^"]+)"/g, mm;
+    while((mm=re.exec(String(t)))) add(mm[1]);
+  });
+  urls.slice(0,8).forEach(function(u){
+    if(_preheated[u]) return;
+    _preheated[u]=1;
+    var im=new Image();
+    im.decoding='async';
+    im.src=u;
+  });
+}
+function preheatNext(){
+  var nq=QZ.list[QZ.i+1];
+  if(!nq) return;
+  /* 已是完整记录：直接预热 */
+  if(nq.mats!==undefined){ preheatImgsFor(nq); return; }
+  var id=nq.id;
+  var full=ALL.filter(function(r){ return r.id===id; })[0];
+  if(full && full.mats!==undefined){ preheatImgsFor(full); return; }
+  /* 详情还没到：后台拉分片后再预热，失败静默 */
+  var idle=window.requestIdleCallback||function(fn){ setTimeout(fn,300); };
+  idle(function(){
+    ensureIds([id]).then(function(){
+      var f=ALL.filter(function(r){ return r.id===id; })[0];
+      if(f) preheatImgsFor(f);
+    }).catch(function(){});
+  });
 }
 
 function revealAns(id,silent){
