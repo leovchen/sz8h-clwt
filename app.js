@@ -372,7 +372,8 @@ function fixAgg(){
   if(!idx.length) return g;
   var stageMap={}, schoolMap={}, cityMap={}, local=0;
   idx.forEach(function(r){
-    if(r.isLocal) local++;
+    /* 本库收录的全部为深圳真题，isLocal 缺省按本地计（避免旧缓存字段为 false 误判为外地） */
+    if(r.isLocal!==false) local++;
     if(r.stage) stageMap[r.stage]=(stageMap[r.stage]||0)+1;
     if(r.school) schoolMap[r.school]=(schoolMap[r.school]||0)+1;
     if(r.city) cityMap[r.city]=(cityMap[r.city]||0)+1;
