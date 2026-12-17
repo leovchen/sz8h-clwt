@@ -6,10 +6,10 @@
 /*__CDN_BOOT__*/
 window.__CDN_BASE='https://fastly.jsdelivr.net/gh/leovchen/sz8h-clwt@main/';
 window.__IMG_BASE='https://gcore.jsdelivr.net/gh/leovchen/sz8h-clwt@main/';
-window.__VDATA='20261215cdn3';
+window.__VDATA='20261217islocal1';
 window.cdnUrl=function(rel){
   if(location.protocol==="https:" && window.__CDN_BASE && /^(data\/|hb\.js)/.test(rel))
-    return window.__CDN_BASE+rel;
+    return window.__CDN_BASE+rel+(rel.indexOf('?')>=0?'&':'?')+'v='+(window.__VDATA||'1');
   return rel;
 };
 window.imgUrl=function(u){
