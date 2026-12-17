@@ -49,7 +49,7 @@ document.addEventListener("error",function(e){
 <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
 
-<meta name="build" content="m20261216audit1">
+<meta name="build" content="m20261217islocal1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
@@ -1580,7 +1580,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
     </div>
     <div class="cw">
       <img id="coverImg" src="images/pep_cover_8a.webp" srcset="images/pep_cover_8a.webp 248w, images/pep_cover_8a_2x.webp 496w" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='images/pep_cover_8a.webp'" sizes="(max-width:620px) 42px, 240px" width="248" height="350" alt="统编版《中国历史》八年级上册封面" style="width:100%;height:auto;aspect-ratio:248/350;object-fit:cover;border-radius:8px;display:block;box-shadow:0 6px 18px -8px rgba(60,50,35,.45)">
-      <div class="cap"><b>统编版《中国历史》八年级上册</b><span>2024 年秋新教材 · 107 组材料题</span></div>
+      <div class="cap"><b>统编版《中国历史》八年级上册</b><span>2024 年秋新教材 · 102 组材料题</span></div>
     </div>
   </div>
 
@@ -1626,8 +1626,8 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
       </button>
       <button class="mode" onclick="openCityList()">
         <span class="ser">06</span><span class="idx">横向参照</span>
-        <h3>外地真题</h3>
-        <p>依据统编版八年级上册 22 课整理，覆盖深圳各区统测与校级真题的材料解析题。</p>
+        <h3>分区真题</h3>
+        <p>按深圳市与各区筛选，对照不同区的设问风格与命题差异。</p>
         <div class="mt"><i id="m8n">0 市</i><i id="m8q">0 组</i></div>
         <span class="go">开始练习 →</span>
       </button>
@@ -1684,7 +1684,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
   </div>
 
   <footer>
-    <b>数据来源</b>：深圳各区统测与校级真题（2022—2027 学年），共 107 组材料题、351 个小问，覆盖统编版八年级上册 22 课。含扫描史料图片的文字识别。<br>
+    <b>数据来源</b>：深圳各区统测与校级真题（2022—2027 学年），共 102 组材料题、351 个小问，覆盖统编版八年级上册 22 课。含扫描史料图片的文字识别。<br>
     <b>说明</b>：材料、设问、参考答案与解析均取自原卷解析版，未改写；原卷未附答案的如实标注。<br>
     <b>使用</b>：练习进度、自评与待复习标记保存在本机浏览器，离线可用；清除浏览器数据会重置。
   </footer>
@@ -1711,11 +1711,11 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
   </div>
 </div>
 
-<!-- ========== 外地真题 ========== -->
+<!-- ========== 分区真题 ========== -->
 <div class="page" id="page-cities">
   <button class="back" onclick="goBack()">返回上一层</button>
   <div class="sec" style="margin-top:4px">
-    <div class="sh"><span class="sn">01</span><h2>外地真题</h2><span class="rt" id="cityTotal"></span></div>
+    <div class="sh"><span class="sn">01</span><h2>分区真题</h2><span class="rt" id="cityTotal"></span></div>
     <p class="ssub">按学年、阶段、学校、课次归集，可对照不同区、不同学校的设问风格。</p>
     <div id="cityAll"></div>
   </div>
@@ -1780,7 +1780,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
     </div>
     <p class="ssub">点「导出 PDF」会打开打印对话框，选择「目标：另存为 PDF」即可得到一份干净的讲义；建议在「更多设置」里勾选「背景图形」以保留色块。</p>
   </div>
-  <div class="hb" id="hbBody" data-static="1"><div class="hbintro"><p class="ssub">基于深圳 107 组真题非选择题规律提炼 · 覆盖统编版八上全册 22 课</p><div class="stats"><div class="st"><div class="n">107</div><div class="l">组材料题提炼</div></div><div class="st"><div class="n">351</div><div class="l">小问逐问拆解</div></div><div class="st"><div class="n">8</div><div class="l">大题型模板</div></div><div class="st"><div class="n">47</div><div class="l">组配图题</div></div></div></div><div class="hbtoc"><a href="javascript:void(0)" onclick="hbJump('1')"><span class="n">第1章</span><span>读题技巧</span></a><a href="javascript:void(0)" onclick="hbJump('2')"><span class="n">第2章</span><span>读材料</span></a><a href="javascript:void(0)" onclick="hbJump('3')"><span class="n">第3章</span><span>急救指南</span></a><a href="javascript:void(0)" onclick="hbJump('4')"><span class="n">第4章</span><span>读图技巧</span></a><a href="javascript:void(0)" onclick="hbJump('5')"><span class="n">第5章</span><span>出图意图</span></a><a href="javascript:void(0)" onclick="hbJump('6')"><span class="n">第6章</span><span>材料关系</span></a><a href="javascript:void(0)" onclick="hbJump('7')"><span class="n">第7章</span><span>八大题型模板</span></a><a href="javascript:void(0)" onclick="hbJump('8')"><span class="n">第8章</span><span>得分点精算</span></a><a href="javascript:void(0)" onclick="hbJump('9')"><span class="n">第9章</span><span>抢分技巧</span></a><a href="javascript:void(0)" onclick="hbJump('10')"><span class="n">第10章</span><span>高频考点</span></a></div><div class="hb"><div class="hbch" id="hbch-1"><h3><span class="no">第1章</span>读题技巧：审题的黄金三步</h3><p class="lead">深圳卷材料题平均每道 3—4 小问，审题错一步，整道题白写。八上的卷子前半册考侵略与探索、后半册考革命与抗战，材料跨度大，审题的优先级更高。</p>
+  <div class="hb" id="hbBody" data-static="1"><div class="hbintro"><p class="ssub">基于深圳 102 组真题非选择题规律提炼 · 覆盖统编版八上全册 22 课</p><div class="stats"><div class="st"><div class="n">102</div><div class="l">组材料题提炼</div></div><div class="st"><div class="n">351</div><div class="l">小问逐问拆解</div></div><div class="st"><div class="n">8</div><div class="l">大题型模板</div></div><div class="st"><div class="n">47</div><div class="l">组配图题</div></div></div></div><div class="hbtoc"><a href="javascript:void(0)" onclick="hbJump('1')"><span class="n">第1章</span><span>读题技巧</span></a><a href="javascript:void(0)" onclick="hbJump('2')"><span class="n">第2章</span><span>读材料</span></a><a href="javascript:void(0)" onclick="hbJump('3')"><span class="n">第3章</span><span>急救指南</span></a><a href="javascript:void(0)" onclick="hbJump('4')"><span class="n">第4章</span><span>读图技巧</span></a><a href="javascript:void(0)" onclick="hbJump('5')"><span class="n">第5章</span><span>出图意图</span></a><a href="javascript:void(0)" onclick="hbJump('6')"><span class="n">第6章</span><span>材料关系</span></a><a href="javascript:void(0)" onclick="hbJump('7')"><span class="n">第7章</span><span>八大题型模板</span></a><a href="javascript:void(0)" onclick="hbJump('8')"><span class="n">第8章</span><span>得分点精算</span></a><a href="javascript:void(0)" onclick="hbJump('9')"><span class="n">第9章</span><span>抢分技巧</span></a><a href="javascript:void(0)" onclick="hbJump('10')"><span class="n">第10章</span><span>高频考点</span></a></div><div class="hb"><div class="hbch" id="hbch-1"><h3><span class="no">第1章</span>读题技巧：审题的黄金三步</h3><p class="lead">深圳卷材料题平均每道 3—4 小问，审题错一步，整道题白写。八上的卷子前半册考侵略与探索、后半册考革命与抗战，材料跨度大，审题的优先级更高。</p>
 <h4>第一步：先读设问，带着问题读材料</h4>
 <p><b>正确姿势：</b>先把所有小问快速扫一遍 → 圈出每问的限定词 → 再回头读材料找答案。</p>
 <p><b>错误姿势：</b>上来通读材料，读完脑子空白／读一段做一题反复翻材料／看完材料才看问题，发现问的不是重点。</p>
@@ -1882,7 +1882,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 
 <h4>出处不认识怎么办</h4>
 <p>三步兜底：① 看人名判断国别与身份（中国人／外国人、官员／学者／记者）；② 看年份判断时代（1840s 鸦片战争、1890s 甲午、1910s 辛亥与五四、1930s—40s 抗战）；③ 看标题关键词判断主题（「条约」「奏折」「日记」「社论」对应不同史料性质）。</p>
-</div><div class="hbch" id="hbch-4"><h3><span class="no">第4章</span>读图技巧：配图题的正确打开方式</h3><p class="lead">深圳卷材料题的配图率很高（本库 47/109 组带图）。图不是装饰，是答案来源之一——很多设问直接问「图X反映了什么」。</p>
+</div><div class="hbch" id="hbch-4"><h3><span class="no">第4章</span>读图技巧：配图题的正确打开方式</h3><p class="lead">深圳卷材料题的配图率很高（本库 38/102 组带图）。图不是装饰，是答案来源之一——很多设问直接问「图X反映了什么」。</p>
 <h4>读图万能四步法</h4>
 <ol>
 <li><b>看标题 / 图注：</b>图的标题是什么？「鸦片战争形势图」「甲午中日战争形势图」「辛亥革命形势图」——标题直接告诉你这幅图要考什么。</li>
@@ -2060,7 +2060,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 <p><b>问影响时：</b>「×××在当时×××，对后世×××，具有×××的历史意义。」</p>
 <p><b>问特点时：</b>「×××呈现出×××、×××、×××的特点。」</p>
 <p><b>问变化时：</b>「由×××到×××，反映了×××。」</p>
-</div><div class="hbch" id="hbch-10"><h3><span class="no">第10章</span>高频考点</h3><p class="lead">本库 107 组材料题里反复出现的考点，就是期末最可能考的。先拿稳这些，再补短板。</p>
+</div><div class="hbch" id="hbch-10"><h3><span class="no">第10章</span>高频考点</h3><p class="lead">本库 102 组材料题里反复出现的考点，就是期末最可能考的。先拿稳这些，再补短板。</p>
 <h4>按考查组数排序</h4>
 <table>
 <tr><th style="width:30%">考点</th><th style="width:14%">组数</th><th>常考角度</th></tr>
@@ -2084,7 +2084,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 <!-- 首屏只加载 11KB 聚合数据；题库分片与手册正文按需拉取 -->
 <script>window.MMETA={"total":102,"subs":351,"papers":50,"points":32,"chunks":9,"chunkSize":12,"years":["2022-2023","2023-2024","2024-2025","2025-2026","2026-2027"],"stages":["其他","开学考","月考","期中","期末","诊断"],"withImg":41,"withTable":61,"local":94,"extGroups":8,"extCities":1,"schoolCount":{"福田区耀华实验":3,"龙岗区":14,"南山区":3,"宝安区宝安中学":4,"高级中学":13,"福田外国语":2,"福田区":8,"龙岗区宏扬学校":2,"龙华区":4,"宝安区":6,"光明区":3,"宝安区海湾中学":2,"福田区莲花中学":2,"罗湖外语学校":2,"南山区外国语":2,"罗湖区":10,"深圳中学":2,"实验学校":2,"龙华区第二实验":6,"深圳市":4,"南山区北京师范大学南山附属学校":2,"罗湖区深圳中学":2,"部分学校":2},"pointCount":{"综合":33,"火烧圆明园":1,"太平天国运动":2,"洋务运动":9,"鸦片战争":6,"近代教育与文化事业":5,"新文化运动":5,"武昌起义":1,"瓜分中国狂潮":1,"林则徐虎门销烟":2,"列强侵略与中国社会性质变化":3,"革命志士与兴中会":2,"探寻红色文化的历史基因":2,"遵义会议":1,"中共二大与民主革命纲领":2,"四一二政变与国民革命失败":1,"戊戌变法":6,"南昌起义":1,"八国联军侵华与辛丑条约":2,"中华民国成立与临时约法":2,"黄花岗起义":2,"甲午中日战争":1,"五四运动":1,"井冈山道路":2,"天朝田亩制度与资政新篇":1,"第二次鸦片战争":1,"义和团运动":1,"南京条约与战后变化":1,"辛亥革命的历史意义":1,"近代社会生活变化":2,"收复新疆与边疆危机":1,"近代中国向西方学习的历程":1},"cityCount":{"深圳市":29,"福田区":13,"龙岗区":16,"南山区":7,"宝安区":12,"龙华区":10,"光明区":3,"罗湖区":12},"schools":23};</script>
 <script>window.MLESSON={"0":"综合","2":"火烧圆明园","3":"太平天国运动","4":"洋务运动","1":"鸦片战争","22":"近代教育与文化事业","10":"新文化运动","9":"武昌起义","5":"瓜分中国狂潮","8":"革命志士与兴中会","15":"遵义会议","12":"中共二大与民主革命纲领","13":"四一二政变与国民革命失败","6":"戊戌变法","14":"南昌起义","7":"八国联军侵华与辛丑条约","11":"五四运动"};</script>
-<script>window.MAGG={"groups":102,"subs":351,"papers":50,"lessons":17,"local":94,"extGroups":8,"extCities":1,"withImg":38,"withTable":60,"ranks15":[{"name":"综合","count":33},{"name":"洋务运动","count":9},{"name":"鸦片战争","count":6},{"name":"戊戌变法","count":6},{"name":"近代教育与文化事业","count":5},{"name":"新文化运动","count":5},{"name":"列强侵略与中国社会性质变化","count":3},{"name":"太平天国运动","count":2},{"name":"林则徐虎门销烟","count":2},{"name":"革命志士与兴中会","count":2},{"name":"探寻红色文化的历史基因","count":2},{"name":"中共二大与民主革命纲领","count":2},{"name":"八国联军侵华与辛丑条约","count":2},{"name":"中华民国成立与临时约法","count":2},{"name":"黄花岗起义","count":2}],"stage":{"开学考":2,"月考":5,"诊断":2,"期中":61,"期末":28,"其他":4},"schoolAll":[{"name":"龙岗区","count":14},{"name":"高级中学","count":13},{"name":"罗湖区","count":10},{"name":"福田区","count":8},{"name":"宝安区","count":6},{"name":"龙华区第二实验","count":6},{"name":"宝安区宝安中学","count":4},{"name":"龙华区","count":4},{"name":"深圳市","count":4},{"name":"福田区耀华实验","count":3},{"name":"南山区","count":3},{"name":"光明区","count":3},{"name":"福田外国语","count":2},{"name":"龙岗区宏扬学校","count":2},{"name":"宝安区海湾中学","count":2},{"name":"福田区莲花中学","count":2},{"name":"罗湖外语学校","count":2},{"name":"南山区外国语","count":2},{"name":"深圳中学","count":2},{"name":"实验学校","count":2},{"name":"南山区北京师范大学南山附属学校","count":2},{"name":"罗湖区深圳中学","count":2},{"name":"部分学校","count":2}],"cities":[{"name":"深圳市","count":29},{"name":"龙岗区","count":16},{"name":"福田区","count":13},{"name":"宝安区","count":12},{"name":"罗湖区","count":12},{"name":"龙华区","count":10},{"name":"南山区","count":7},{"name":"光明区","count":3}],"hotGroups":83,"hb":[{"no":1,"title":"读题技巧：审题的黄金三步","lead":"深圳卷材料题平均每道 3—4 小问，审题错一步，整道题白写。八上的卷子前半册考侵略与探索、后半册考革命与抗战，材料跨度大，审题的优先级更高。"},{"no":2,"title":"读材料：文字 / 表格 / 出处","lead":"材料是答案的唯一来源（除非设问写「结合所学」）。读材料的目标不是读懂全部，而是找出能抄进答案的关键词。"},{"no":3,"title":"急救指南：读不懂材料怎么办","lead":"深圳卷材料常出现文言公文、半文半白的条约译文、长引文。读不懂不是你的问题——大家都读不太懂，谁能从认识的词里多榨出信息，谁就赢了。"},{"no":4,"title":"读图技巧：配图题的正确打开方式","lead":"深圳卷材料题的配图率很高（本库 47/109 组带图）。图不是装饰，是答案来源之一——很多设问直接问「图X反映了什么」。"},{"no":5,"title":"出图意图：出题人为什么放这张图","lead":"每一张图都有出题意图。判断出意图，你就知道设问会从哪个角度问、答案该往哪个方向写。"},{"no":6,"title":"材料之间关系分析","lead":"一组材料题往往给 2—4 则材料，材料之间不是随便堆的。看懂它们的关系，综合题的答案结构就出来了。"},{"no":7,"title":"八大题型答题模板","lead":"设问千变万化，落到答题结构上只有八种。背熟模板，考场上只需往里填史实。"},{"no":8,"title":"得分点精算","lead":"材料题是「按点给分」，不是「按字数给分」。看懂分值，就知道要答几点。"},{"no":9,"title":"抢分技巧","lead":"考场上时间紧、材料难，这些技巧能帮你在不确定的情况下尽量多拿分。属于「非常时期」的应急手段，平时还是要扎实。"},{"no":10,"title":"高频考点","lead":"本库 107 组材料题里反复出现的考点，就是期末最可能考的。先拿稳这些，再补短板。"}]};</script>
+<script>window.MAGG={"groups":102,"subs":351,"papers":50,"lessons":17,"local":102,"extGroups":0,"extCities":0,"withImg":38,"withTable":60,"ranks15":[{"name":"综合","count":33},{"name":"洋务运动","count":9},{"name":"鸦片战争","count":6},{"name":"戊戌变法","count":6},{"name":"近代教育与文化事业","count":5},{"name":"新文化运动","count":5},{"name":"列强侵略与中国社会性质变化","count":3},{"name":"太平天国运动","count":2},{"name":"林则徐虎门销烟","count":2},{"name":"革命志士与兴中会","count":2},{"name":"探寻红色文化的历史基因","count":2},{"name":"中共二大与民主革命纲领","count":2},{"name":"八国联军侵华与辛丑条约","count":2},{"name":"中华民国成立与临时约法","count":2},{"name":"黄花岗起义","count":2}],"stage":{"开学考":2,"月考":5,"诊断":2,"期中":61,"期末":28,"其他":4},"schoolAll":[{"name":"龙岗区","count":14},{"name":"高级中学","count":13},{"name":"罗湖区","count":10},{"name":"福田区","count":8},{"name":"宝安区","count":6},{"name":"龙华区第二实验","count":6},{"name":"宝安区宝安中学","count":4},{"name":"龙华区","count":4},{"name":"深圳市","count":4},{"name":"福田区耀华实验","count":3},{"name":"南山区","count":3},{"name":"光明区","count":3},{"name":"福田外国语","count":2},{"name":"龙岗区宏扬学校","count":2},{"name":"宝安区海湾中学","count":2},{"name":"福田区莲花中学","count":2},{"name":"罗湖外语学校","count":2},{"name":"南山区外国语","count":2},{"name":"深圳中学","count":2},{"name":"实验学校","count":2},{"name":"南山区北京师范大学南山附属学校","count":2},{"name":"罗湖区深圳中学","count":2},{"name":"部分学校","count":2}],"cities":[{"name":"深圳市","count":29},{"name":"龙岗区","count":16},{"name":"福田区","count":13},{"name":"宝安区","count":12},{"name":"罗湖区","count":12},{"name":"龙华区","count":10},{"name":"南山区","count":7},{"name":"光明区","count":3}],"hotGroups":83,"hb":[{"no":1,"title":"读题技巧：审题的黄金三步","lead":"深圳卷材料题平均每道 3—4 小问，审题错一步，整道题白写。八上的卷子前半册考侵略与探索、后半册考革命与抗战，材料跨度大，审题的优先级更高。"},{"no":2,"title":"读材料：文字 / 表格 / 出处","lead":"材料是答案的唯一来源（除非设问写「结合所学」）。读材料的目标不是读懂全部，而是找出能抄进答案的关键词。"},{"no":3,"title":"急救指南：读不懂材料怎么办","lead":"深圳卷材料常出现文言公文、半文半白的条约译文、长引文。读不懂不是你的问题——大家都读不太懂，谁能从认识的词里多榨出信息，谁就赢了。"},{"no":4,"title":"读图技巧：配图题的正确打开方式","lead":"深圳卷材料题的配图率很高（本库 38/102 组带图）。图不是装饰，是答案来源之一——很多设问直接问「图X反映了什么」。"},{"no":5,"title":"出图意图：出题人为什么放这张图","lead":"每一张图都有出题意图。判断出意图，你就知道设问会从哪个角度问、答案该往哪个方向写。"},{"no":6,"title":"材料之间关系分析","lead":"一组材料题往往给 2—4 则材料，材料之间不是随便堆的。看懂它们的关系，综合题的答案结构就出来了。"},{"no":7,"title":"八大题型答题模板","lead":"设问千变万化，落到答题结构上只有八种。背熟模板，考场上只需往里填史实。"},{"no":8,"title":"得分点精算","lead":"材料题是「按点给分」，不是「按字数给分」。看懂分值，就知道要答几点。"},{"no":9,"title":"抢分技巧","lead":"考场上时间紧、材料难，这些技巧能帮你在不确定的情况下尽量多拿分。属于「非常时期」的应急手段，平时还是要扎实。"},{"no":10,"title":"高频考点","lead":"本库 102 组材料题里反复出现的考点，就是期末最可能考的。先拿稳这些，再补短板。"}]};</script>
 <!-- 索引 22KB gz：与 app.js 并行下载，首页渲染不依赖它，
      但用户点列表/练习时通常已就绪，省掉一次往返 -->
 <script>
