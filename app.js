@@ -1550,8 +1550,9 @@ function renderCities(){
   if($('cityTotal')) $('cityTotal').textContent='仅深圳 · '+arr.length+' 个分区';
   if(!arr.length){ box.innerHTML='<div class="noimg">暂无分区数据。</div>'; return; }
   box.innerHTML='<div class="g3">'+arr.map(function(x){
-    return '<button class="mode mini" onclick="startCity(\''+esc(x.n).replace(/'/g,"\\'")+'\')">'+
-      '<h3>'+esc(x.n)+'</h3><div class="mt"><i>'+x.c+' 组</i></div></button>';
+    var nm=x.name||x.n||'', ct=(x.count!=null?x.count:x.c)||0;
+    return '<button class="mode mini" onclick="startCity(\''+esc(nm).replace(/'/g,"\\'")+'\')">'+
+      '<h3>'+esc(nm)+'</h3><div class="mt"><i>'+ct+' 组</i></div></button>';
   }).join('')+'</div>';
 }
 
