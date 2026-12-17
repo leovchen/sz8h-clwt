@@ -356,8 +356,8 @@ function renderHome(){
   set('m5n', (g.schoolAll||[]).length+' 所');
   set('m6n', g.groups+' 组');
   set('m7n', Object.keys(mark).length+' 组');
-  set('m8n', (g.cities||[]).length+' 市');
-  set('m8q', g.extGroups+' 组');
+  set('m8n', '仅深圳');
+  set('m8q', (g.cities||[]).length+' 个分区');
 
   renderSchoolGrid();
   renderUnitList();
@@ -1547,8 +1547,8 @@ function renderCities(){
   fixAgg();
   var box=$('cityAll'); if(!box) return;
   var arr=MG.cities||[];
-  if($('cityTotal')) $('cityTotal').textContent=arr.length+' 市 · '+MG.extGroups+' 组';
-  if(!arr.length){ box.innerHTML='<div class="noimg">暂无外地卷。</div>'; return; }
+  if($('cityTotal')) $('cityTotal').textContent='仅深圳 · '+arr.length+' 个分区';
+  if(!arr.length){ box.innerHTML='<div class="noimg">暂无分区数据。</div>'; return; }
   box.innerHTML='<div class="g3">'+arr.map(function(x){
     return '<button class="mode mini" onclick="startCity(\''+esc(x.n).replace(/'/g,"\\'")+'\')">'+
       '<h3>'+esc(x.n)+'</h3><div class="mt"><i>'+x.c+' 组</i></div></button>';
